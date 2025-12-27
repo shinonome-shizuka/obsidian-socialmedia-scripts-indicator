@@ -1,90 +1,93 @@
-# Obsidian Sample Plugin
+# Obsidian Time Ruler
 
-This is a sample plugin for Obsidian (https://obsidian.md).
+在 Obsidian 编辑器中显示预估口播时长的插件。每行末尾会显示时间标记（如 `[00:05]`），实时计算文档的口播视频时长。
 
-This project uses TypeScript to provide type checking and documentation.
-The repo depends on the latest plugin API (obsidian.d.ts) in TypeScript Definition format, which contains TSDoc comments describing what it does.
+## 功能特点
 
-This sample plugin demonstrates some of the basic functionality the plugin API can do.
-- Adds a ribbon icon, which shows a Notice when clicked.
-- Adds a command "Open modal (simple)" which opens a Modal.
-- Adds a plugin setting tab to the settings page.
-- Registers a global click event and output 'click' to the console.
-- Registers a global interval which logs 'setInterval' to the console.
+- **实时时间显示**：在每行末尾显示累积的口播时长
+- **CJK 字符支持**：针对中日韩字符优化的时长计算
+  - CJK 字符按 1 个单位计算
+  - 拉丁字符和数字按 0.4 个单位计算（通常读得更快）
+  - 空格不计入
+- **可配置停顿**：支持每隔 N 行添加停顿时长
+- **YAML 跳过**：自动跳过 YAML frontmatter 区域
+- **灵活显示选项**：
+  - 可选择跳过空行
+  - 可设置显示间隔（每隔 N 行显示一次）
+  - 支持标签过滤（只对包含特定标签的文档生效）
+- **时间格式**：支持 `mm:ss`（分:秒）或 `ss`（仅秒数）格式
 
-## First time developing plugins?
+## 安装
 
-Quick starting guide for new plugin devs:
+1. 下载最新版本的 `main.js`、`manifest.json` 和 `styles.css`
+2. 在你的 vault 中创建文件夹：`.obsidian/plugins/obsidian-time-ruler/`
+3. 将文件复制到该文件夹
+4. 在 Obsidian 设置中启用插件
 
-- Check if [someone already developed a plugin for what you want](https://obsidian.md/plugins)! There might be an existing plugin similar enough that you can partner up with.
-- Make a copy of this repo as a template with the "Use this template" button (login to GitHub if you don't see it).
-- Clone your repo to a local development folder. For convenience, you can place this folder in your `.obsidian/plugins/your-plugin-name` folder.
-- Install NodeJS, then run `npm i` in the command line under your repo folder.
-- Run `npm run dev` to compile your plugin from `main.ts` to `main.js`.
-- Make changes to `main.ts` (or create new `.ts` files). Those changes should be automatically compiled into `main.js`.
-- Reload Obsidian to load the new version of your plugin.
-- Enable plugin in settings window.
-- For updates to the Obsidian API run `npm update` in the command line under your repo folder.
+## 使用
 
-## Releasing new releases
+插件启用后，编辑器中每行末尾会显示时间标记：
 
-- Update your `manifest.json` with your new version number, such as `1.0.1`, and the minimum Obsidian version required for your latest release.
-- Update your `versions.json` file with `"new-plugin-version": "minimum-obsidian-version"` so older versions of Obsidian can download an older version of your plugin that's compatible.
-- Create new GitHub release using your new version number as the "Tag version". Use the exact version number, don't include a prefix `v`. See here for an example: https://github.com/obsidianmd/obsidian-sample-plugin/releases
-- Upload the files `manifest.json`, `main.js`, `styles.css` as binary attachments. Note: The manifest.json file must be in two places, first the root path of your repository and also in the release.
-- Publish the release.
-
-> You can simplify the version bump process by running `npm version patch`, `npm version minor` or `npm version major` after updating `minAppVersion` manually in `manifest.json`.
-> The command will bump version in `manifest.json` and `package.json`, and add the entry for the new version to `versions.json`
-
-## Adding your plugin to the community plugin list
-
-- Check the [plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines).
-- Publish an initial version.
-- Make sure you have a `README.md` file in the root of your repo.
-- Make a pull request at https://github.com/obsidianmd/obsidian-releases to add your plugin.
-
-## How to use
-
-- Clone this repo.
-- Make sure your NodeJS is at least v16 (`node --version`).
-- `npm i` or `yarn` to install dependencies.
-- `npm run dev` to start compilation in watch mode.
-
-## Manually installing the plugin
-
-- Copy over `main.js`, `styles.css`, `manifest.json` to your vault `VaultFolder/.obsidian/plugins/your-plugin-id/`.
-
-## Improve code quality with eslint
-- [ESLint](https://eslint.org/) is a tool that analyzes your code to quickly find problems. You can run ESLint against your plugin to find common bugs and ways to improve your code. 
-- This project already has eslint preconfigured, you can invoke a check by running`npm run lint`
-- Together with a custom eslint [plugin](https://github.com/eslint-plugin) for Obsidan specific code guidelines.
-- A GitHub action is preconfigured to automatically lint every commit on all branches.
-
-## Funding URL
-
-You can include funding URLs where people who use your plugin can financially support it.
-
-The simple way is to set the `fundingUrl` field to your link in your `manifest.json` file:
-
-```json
-{
-    "fundingUrl": "https://buymeacoffee.com"
-}
+```
+这是一段口播文案的示例，             [00:03]
+会在每行末尾显示累积时间。           [00:06]
+空行可以选择不显示时间码。
 ```
 
-If you have multiple URLs, you can also do:
+### 设置选项
 
-```json
-{
-    "fundingUrl": {
-        "Buy Me a Coffee": "https://buymeacoffee.com",
-        "GitHub Sponsor": "https://github.com/sponsors",
-        "Patreon": "https://www.patreon.com/"
-    }
-}
+| 设置项 | 说明 | 默认值 |
+|--------|------|--------|
+| 显示时间标尺 | 启用/禁用时间标尺功能 | 启用 |
+| 必需标签 | 只对包含此标签的文档显示（留空=所有文档） | 空 |
+| 语速（字/分钟） | 每分钟朗读的 CJK 字符数 | 250 |
+| 停顿时长（秒） | 每隔几行的小停顿时长 | 1.0 |
+| 停顿间隔（行数） | 每隔多少行添加一次停顿 | 5 |
+| 时间格式 | `mm:ss` 或 `ss` | `mm:ss` |
+| 空行不显示时间码 | 空行是否显示时间标记 | 是 |
+| 显示间隔（行数） | 每隔几行显示一次时间码（1=每行） | 1 |
+
+### 命令
+
+- **切换时间标尺**：快速启用/禁用时间标尺显示
+
+## 时间计算说明
+
+时长计算基于以下公式：
+
+```
+时间（秒）= (有效字符数 / 语速) × 60
+
+有效字符数 = CJK 字符数 + 拉丁字符数 × 0.4
 ```
 
-## API Documentation
+停顿时间会每隔指定行数自动累加到总时长中。
 
-See https://docs.obsidian.md
+## 开发
+
+```bash
+# 安装依赖
+npm install
+
+# 开发模式（监听文件变化）
+npm run dev
+
+# 生产构建
+npm run build
+
+# 代码检查
+npm run lint
+```
+
+构建后，将 `main.js`、`manifest.json` 和 `styles.css` 复制到 vault 中进行测试。
+
+## 发布
+
+1. 更新 `manifest.json` 中的版本号
+2. 更新 `versions.json` 添加新版本映射
+3. 运行 `npm run build` 构建生产版本
+4. 创建 GitHub Release，上传 `main.js`、`manifest.json` 和 `styles.css`
+
+## 许可证
+
+MIT License

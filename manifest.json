@@ -1,11 +1,10 @@
 {
-	"id": "sample-plugin",
-	"name": "Sample Plugin",
+	"id": "obsidian-time-ruler",
+	"name": "Time Ruler",
 	"version": "1.0.0",
 	"minAppVersion": "0.15.0",
-	"description": "Demonstrates some of the capabilities of the Obsidian API.",
-	"author": "Obsidian",
-	"authorUrl": "https://obsidian.md",
-	"fundingUrl": "https://obsidian.md/pricing",
+	"description": "在编辑器行尾显示预估的口播时长，支持 CJK 字符计数和可配置的停顿规则",
+	"author": "Shinonome Shizuka",
+	"authorUrl": "",
 	"isDesktopOnly": false
 }

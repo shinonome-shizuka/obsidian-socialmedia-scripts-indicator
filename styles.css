@@ -3,6 +3,35 @@
 This CSS file will be included with your plugin, and
 available in the app when your plugin is enabled.
 
-If your plugin does not need CSS, delete this file.
-
 */
+
+/* ===========================================
+   Time Ruler - 时间标尺样式
+   =========================================== */
+
+/* 时间标记 - 强制样式应用 */
+.cm-line .time-ruler-marker,
+span.time-ruler-marker {
+	font-size: 10px !important;
+	color: #999999 !important;
+	font-family: var(--font-monospace) !important;
+	opacity: 1 !important;
+	user-select: none !important;
+	pointer-events: none !important;
+	white-space: nowrap !important;
+	margin: 0 8px 0 4px !important;
+	font-weight: normal !important;
+	background: transparent !important;
+}
+
+/* 深色主题 */
+.theme-dark .cm-line .time-ruler-marker,
+.theme-dark span.time-ruler-marker {
+	color: #666666 !important;
+}
+
+/* 浅色主题 */
+.theme-light .cm-line .time-ruler-marker,
+.theme-light span.time-ruler-marker {
+	color: #aaaaaa !important;
+}
